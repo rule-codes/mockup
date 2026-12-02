@@ -1,7 +1,5 @@
 # mockup
 
-Private until the film packages are shown together.
-
 Use this package when a film drawn as pictures of swift-picture needs things on screen that a viewer reads as an interface: a window's chrome, an editor's highlighted code, a checklist and its boxes, a pointer and its press, a progress ring. Each is drawn by `Picture.init(_:at:)` at a moment your own timeline makes and lays over whatever else the frame holds. Lettering, a terminal's lines and their typing among it, is swift-titling's; tokens of code by role are swift-highlighting's, and the pictures are drawn by swift-picture's renderers.
 
 ## Laws

@@ -9,8 +9,8 @@ extension Picture {
         let center = checkbox.place
         func square(_ half: Double, radius: Double) -> Picture.Plane.Path {
             Picture.Plane.Path(
-                Picture.Plane.Rectangle(llx: .init(center[0] - half), lly: .init(center[1] - half), urx: .init(center[0] + half), ury: .init(center[1] + half)),
-                radius: .init(radius)
+                Picture.Plane.Rectangle(llx: .quantized(center[0] - half), lly: .quantized(center[1] - half), urx: .quantized(center[0] + half), ury: .quantized(center[1] + half)),
+                radius: .quantized(radius)
             )
         }
         var elements: [Picture.Element] = []

@@ -12,11 +12,11 @@ extension Picture {
         let frame = window.frame
         let (left, top, right) = (frame.llx.underlying, frame.lly.underlying, frame.urx.underlying)
         let bar = top + style.bar
-        let rule = Picture.Plane.Path(Picture.Plane.Rectangle(llx: .init(left), lly: .init(bar), urx: .init(right), ury: .init(bar + style.line)))
+        let rule = Picture.Plane.Path(Picture.Plane.Rectangle(llx: .quantized(left), lly: .quantized(bar), urx: .quantized(right), ury: .quantized(bar + style.line)))
         let middle = top + style.bar / 2
         let lights = (0..<Int(clamping: style.lights.count)).map { place in
             let center = Picture.Plane.Point<2>([left + style.lights.inset + Double(place) * style.lights.step, middle])
-            return Picture.Element.fill(Picture.Plane.Path(Picture.Plane.Circle(center: center, radius: .init(style.lights.radius))), .solid(style.lights.color))
+            return Picture.Element.fill(Picture.Plane.Path(Picture.Plane.Circle(center: center, radius: .quantized(style.lights.radius))), .solid(style.lights.color))
         }
         let title = window.text
         let content = Picture(

@@ -27,6 +27,6 @@ extension Mockup.Window {
     /// The body: the frame below the title bar and its rule, where the window's content stands.
     public var body: Picture.Plane.Rectangle {
         let top = frame.lly.underlying + style.bar + style.line
-        return Picture.Plane.Rectangle(llx: frame.llx, lly: .init(Swift.min(top, frame.ury.underlying)), urx: frame.urx, ury: frame.ury)
+        return Picture.Plane.Rectangle(llx: frame.llx, lly: .quantized(Swift.min(top, frame.ury.underlying)), urx: frame.urx, ury: frame.ury)
     }
 }

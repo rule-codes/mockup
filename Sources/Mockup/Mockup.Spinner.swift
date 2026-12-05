@@ -32,15 +32,15 @@ extension Mockup.Spinner {
     public func arc(at moment: Moment) -> Picture.Plane.Path? {
         let filled = Swift.min(moment.filled, 1)
         guard filled > 0, radius > 0 else { return nil }
-        guard filled < 1 else { return Picture.Plane.Path(Picture.Plane.Circle(center: place, radius: .init(radius))) }
+        guard filled < 1 else { return Picture.Plane.Path(Picture.Plane.Circle(center: place, radius: .quantized(radius))) }
         let start = 2 * Double.pi * moment.turn - Double.pi / 2
         return Picture.Plane.Path(
-            Picture.Plane.Arc(center: place, radius: .init(radius), startAngle: Radian(start), endAngle: Radian(start + 2 * Double.pi * filled))
+            Picture.Plane.Arc(center: place, radius: .quantized(radius), startAngle: Angle.Radian.Value(start), endAngle: Angle.Radian.Value(start + 2 * Double.pi * filled))
         )
     }
 
     /// What the glow spares: the mask, or without one the disc inside the ring, white.
     public var spared: Picture {
-        mask ?? [.fill(Picture.Plane.Path(Picture.Plane.Circle(center: place, radius: .init(Swift.max(radius - style.pen / 2, 0)))), .solid(.white))]
+        mask ?? [.fill(Picture.Plane.Path(Picture.Plane.Circle(center: place, radius: .quantized(Swift.max(radius - style.pen / 2, 0)))), .solid(.white))]
     }
 }

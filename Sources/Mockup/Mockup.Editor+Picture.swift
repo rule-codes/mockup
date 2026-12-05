@@ -18,10 +18,10 @@ extension Picture {
             let band = style.band
             let baseline = editor.place[1] + Double(current) * style.leading
             let rectangle = Picture.Plane.Rectangle(
-                llx: .init(editor.place[0] - band.left),
-                lly: .init(baseline - band.above),
-                urx: .init(editor.place[0] + band.right),
-                ury: .init(baseline + band.below)
+                llx: .quantized(editor.place[0] - band.left),
+                lly: .quantized(baseline - band.above),
+                urx: .quantized(editor.place[0] + band.right),
+                ury: .quantized(baseline + band.below)
             )
             content.append(contentsOf: band.plate.elements(rectangle))
         }
@@ -51,10 +51,10 @@ extension Picture {
             let left = editor.place[0] + Double(column) * editor.advance
             let baseline = editor.place[1] + Double(current) * style.leading
             let body = Picture.Plane.Rectangle(
-                llx: .init(left - caret.width / 2),
-                lly: .init(baseline - caret.above),
-                urx: .init(left + caret.width / 2),
-                ury: .init(baseline + caret.below)
+                llx: .quantized(left - caret.width / 2),
+                lly: .quantized(baseline - caret.above),
+                urx: .quantized(left + caret.width / 2),
+                ury: .quantized(baseline + caret.below)
             )
             let bar: Picture = [.fill(Picture.Corners.capsule.path(body), .solid(caret.color.faded(by: Float(Swift.min(moment.caret, 1)))))]
             content.append(contentsOf: (caret.glow.map { $0.applied(to: bar) } ?? bar).elements)

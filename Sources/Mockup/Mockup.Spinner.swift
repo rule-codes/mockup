@@ -35,7 +35,7 @@ extension Mockup.Spinner {
         guard filled < 1 else { return Picture.Plane.Path(Picture.Plane.Circle(center: place, radius: .quantized(radius))) }
         let start = 2 * Double.pi * moment.turn - Double.pi / 2
         return Picture.Plane.Path(
-            Picture.Plane.Arc(center: place, radius: .quantized(radius), startAngle: Angle.Radian.Value(start), endAngle: Angle.Radian.Value(start + 2 * Double.pi * filled))
+            Picture.Plane.Arc(center: place, radius: .quantized(radius), start: Angle.Radian.Value(start), end: Angle.Radian.Value(start + 2 * Double.pi * filled))
         )
     }
 

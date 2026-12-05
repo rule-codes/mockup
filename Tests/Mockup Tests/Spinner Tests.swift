@@ -28,9 +28,9 @@ import Testing
         #expect(Self.spinner.arc(at: .init(filled: 0)) == nil)
         #expect(Picture(Self.spinner, at: .init(filled: 0)).elements.count == 1)
         let quarter = try #require(Self.spinner.arc(at: .init(turn: 0, filled: 0.25)))
-        let start = try #require(quarter.subpaths.first?.startPoint)
+        let start = try #require(quarter.subpaths.first?.start)
         #expect(Swift.abs(start[0] - 100) < 1e-9 && Swift.abs(start[1] - 40) < 1e-9)
-        let turned = try #require(Self.spinner.arc(at: .init(turn: 0.25, filled: 0.25))?.subpaths.first?.startPoint)
+        let turned = try #require(Self.spinner.arc(at: .init(turn: 0.25, filled: 0.25))?.subpaths.first?.start)
         #expect(Swift.abs(turned[0] - 140) < 1e-9 && Swift.abs(turned[1] - 80) < 1e-9)
         let length = { (share: Double) in Self.spinner.arc(at: .init(filled: share))?.subpaths.first?.length().underlying ?? 0 }
         #expect(Swift.abs(length(0.25) - 2 * Double.pi * 40 / 4) < 1e-6)

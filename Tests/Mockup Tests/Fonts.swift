@@ -19,7 +19,7 @@ enum Fonts {
             [[(20, 700), (310, 0), (600, 700)], [(200, 500), (420, 500), (310, 300)]],
         ]
         var mapping: [UInt32: UInt16] = [0x20: 1]
-        (UInt32(0x21)...0x7E).forEach { scalar in
+        for scalar in (UInt32(0x21)...0x7E) {
             mapping[scalar] = UInt16(2 + scalar % 3)
         }
         return ISO.`14496`.`22`.FontFile(

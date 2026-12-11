@@ -1,10 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A spinner at a moment: the track round the whole ring, glowing by its glow, and over it the arc of
-    /// `arc(at:)`, glowing by its own, both in the pen with round caps. Each glow is at its strength at the
-    /// moment's flash and spares the spinner's `spared`, its mask or, without one, the disc inside the ring;
-    /// a glow of strength 0, or none, adds no light. The whole is faded by how much shows.
     public init(_ spinner: Mockup.Spinner, at moment: Mockup.Spinner.Moment) {
         guard moment.shown > 0, spinner.radius > 0 else {
             self = .empty
@@ -13,7 +9,7 @@ extension Picture {
         let style = spinner.style
         var content: Picture = []
         if style.track.color.alpha > 0 {
-            let ring = Picture.Plane.Path(Picture.Plane.Circle(center: spinner.place, radius: .quantized(spinner.radius)))
+            let ring = Mockup.circle(at: spinner.place, radius: spinner.radius)
             let track: Picture = [.stroke(ring, .solid(style.track.color), width: style.pen, join: .round, cap: .round)]
             let glowing = style.track.glow.map { $0.applied(to: track, strength: $0.strength(flash: moment.flash), sparing: spinner.spared) } ?? track
             content.elements.append(contentsOf: glowing.elements)

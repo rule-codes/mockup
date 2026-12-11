@@ -1,9 +1,7 @@
 public import Picture
 
 extension Mockup.Pointer {
-    /// A pointer's look: its fill, its outline's colour and pen, its scale, and the share of its size it
-    /// shrinks by when fully pressed. The pen is drawn at the pointer's scale.
-    public struct Style: Sendable, Hashable {
+    @frozen public struct Style: Sendable, Hashable {
         public var fill: Picture.Color
 
         public var outline: Picture.Color

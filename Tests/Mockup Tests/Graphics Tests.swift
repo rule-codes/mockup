@@ -14,7 +14,6 @@ import Timeline
 
     static let glassy = Picture.Surface.glass(glass, thickness: 12, rim: 14, distance: 10)
 
-    /// The first pane anywhere in a picture, inside groups and layers.
     static func pane(in picture: Picture) -> Picture.Glass.Pane? {
         for element in picture.elements {
             switch element {

@@ -3,8 +3,6 @@ import Standard_Library_Extensions
 import Titling
 
 extension Picture {
-    /// A row at a moment: its box; its name `slide × (1 − named)` left of its place and faded by `named`; and
-    /// the typed share of its tag's glyphs, placed where the whole tag ends at the row's right edge.
     public init(_ row: Mockup.Checklist.Row, at moment: Mockup.Checklist.Row.Moment) {
         guard moment.box.box > 0 else {
             self = .empty

@@ -16,9 +16,9 @@ import Testing
         )
     )
 
-    @Test func `a spinner hidden draws nothing, and at rest or filled whole it is the whole ring`() {
+    @Test func `a spinner hidden draws nothing, and at rest or filled whole it is the whole ring`() throws {
         #expect(Picture(Self.spinner, at: .hidden) == .empty)
-        let ring = Picture.Plane.Path(Picture.Plane.Circle(center: Self.center, radius: .quantized(40)))
+        let ring = Picture.Plane.Path(try Picture.Plane.Circle(center: Self.center, radius: .quantized(40)))
         #expect(Self.spinner.arc(at: .resting) == ring)
         #expect(Self.spinner.arc(at: .init(turn: 0.37, filled: 1)) == ring)
         #expect(Picture(Self.spinner, at: .init(turn: 0.2, filled: 3)) == Picture(Self.spinner, at: .init(turn: 0.2, filled: 1)))
@@ -64,14 +64,14 @@ import Testing
         #expect(Picture(Mockup.Spinner(at: Self.center, radius: 40, style: dim), at: .init(filled: 0.5)) == dark)
     }
 
-    @Test func `the track glows by its own glow under the arc's, sparing what the arc's spares, and without one is drawn plain`() {
+    @Test func `the track glows by its own glow under the arc's, sparing what the arc's spares, and without one is drawn plain`() throws {
         let plain = Picture(Self.spinner, at: .init(filled: 0.5, flash: 0.5))
         #expect(Self.spinner.style.track.glow == nil)
         #expect(plain.elements.count == 3)
         var style = Self.spinner.style
         style.track.glow = .init(deviation: 4, strength: 0.3, flash: 0.2)
         let glowing = Mockup.Spinner(at: Self.center, radius: 40, style: style)
-        let ring = Picture.Plane.Path(Picture.Plane.Circle(center: Self.center, radius: .quantized(40)))
+        let ring = Picture.Plane.Path(try Picture.Plane.Circle(center: Self.center, radius: .quantized(40)))
         let track: Picture = [.stroke(ring, .solid(style.track.color), width: 8, join: .round, cap: .round)]
         let lit = track.glow(deviation: 4, strength: Float(0.3 + 0.2 * 0.5), sparing: glowing.spared)
         #expect(Picture(glowing, at: .init(filled: 0.5, flash: 0.5)) == Picture(lit.elements + plain.elements.dropFirst()))

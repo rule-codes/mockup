@@ -1,8 +1,5 @@
 extension Mockup.Spinner {
-    /// A spinner's look: the pen of its ring, the track round the whole ring and the arc over it, each with
-    /// its colour and its glow.
-    public struct Style: Sendable, Hashable {
-        /// The ring's width, about its middle line.
+    @frozen public struct Style: Sendable, Hashable {
         public var pen: Double
 
         public var track: Track

@@ -1,10 +1,7 @@
 public import Picture
 
 extension Mockup {
-    /// A box to tick: a square outline with round corners about a center that springs in, a fill that grows
-    /// from its middle and glows, flaring as it lands, and a tick drawn over it stroke by stroke.
-    public struct Checkbox: Sendable, Hashable {
-        /// The box's center.
+    @frozen public struct Checkbox: Sendable, Hashable {
         public var place: Picture.Plane.Point<2>
         public var style: Style
 

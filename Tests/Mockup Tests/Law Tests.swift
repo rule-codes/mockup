@@ -3,11 +3,9 @@ import Testing
 
 @testable import Mockup
 
-/// Laws the README states of the components that no other test held.
 @Suite struct `Law Tests` {
     typealias Tests = `Graphics Tests`
 
-    /// Every shape anywhere in a picture, inside groups and layers.
     static func shapes(_ picture: Picture) -> [Picture.Shape] {
         picture.elements.flatMap { element -> [Picture.Shape] in
             switch element {

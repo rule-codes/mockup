@@ -1,8 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A window at a moment: its plate over its frame, the body and the edge, the rule under the bar, the traffic lights and the
-    /// title centered on the bar at the middle of its capitals, all faded by how much of the window shows.
     public init(_ window: Mockup.Window, at moment: Mockup.Window.Moment) {
         guard moment.shown > 0 else {
             self = .empty
@@ -16,7 +14,7 @@ extension Picture {
         let middle = top + style.bar / 2
         let lights = (0..<Int(clamping: style.lights.count)).map { place in
             let center = Picture.Plane.Point<2>([left + style.lights.inset + Double(place) * style.lights.step, middle])
-            return Picture.Element.fill(Picture.Plane.Path(Picture.Plane.Circle(center: center, radius: .quantized(style.lights.radius))), .solid(style.lights.color))
+            return Picture.Element.fill(Mockup.circle(at: center, radius: style.lights.radius), .solid(style.lights.color))
         }
         let title = window.text
         let content = Picture(

@@ -1,8 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A pointer at a moment: its shape filled and outlined with a round pen, scaled about its tip by
-    /// `scale(at:)` and placed with its tip at `tip`, faded by `shown`.
     public init(_ pointer: Mockup.Pointer, at moment: Mockup.Pointer.Moment) {
         guard moment.shown > 0 else {
             self = .empty

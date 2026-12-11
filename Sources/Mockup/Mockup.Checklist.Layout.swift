@@ -1,7 +1,5 @@
 extension Mockup.Checklist {
-    /// Where a checklist stands: the left edge its boxes start from, the right edge its tags end at, the first
-    /// row's baseline, and the pitch from one row to the next.
-    public struct Layout: Sendable, Hashable {
+    @frozen public struct Layout: Sendable, Hashable {
         public var left: Double
         public var right: Double
         public var first: Double

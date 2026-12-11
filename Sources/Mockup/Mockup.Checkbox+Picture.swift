@@ -1,9 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A box at a moment: its edge at `half × min(box, overshoot)` with corners of `radius × min(box, 1)`, the
-    /// fill at `half × filled` but never under the least half, glowing at its glow's strength at the flash,
-    /// and the tick trimmed to the share drawn.
     public init(_ checkbox: Mockup.Checkbox, at moment: Mockup.Checkbox.Moment) {
         let style = checkbox.style
         let center = checkbox.place

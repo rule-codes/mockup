@@ -1,9 +1,7 @@
 public import Picture
 
 extension Mockup.Editor.Style {
-    /// The line numbers: their ink, the colour of the current line's number, and the gap from a number's right
-    /// end to the code's first cell.
-    public struct Gutter: Sendable {
+    @frozen public struct Gutter: Sendable {
         public var ink: Picture.Ink
 
         public var current: Picture.Color

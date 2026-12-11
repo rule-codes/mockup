@@ -1,9 +1,7 @@
 public import Picture
 
 extension Mockup.Editor.Style {
-    /// The band behind the current line: a plate from `left` left of the code's first cell to `right` right of
-    /// it, and from `above` over the line's baseline to `below` under it.
-    public struct Band: Sendable, Hashable {
+    @frozen public struct Band: Sendable, Hashable {
         public var plate: Picture.Plate
 
         public var left: Double

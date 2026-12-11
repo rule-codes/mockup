@@ -21,7 +21,6 @@ import Testing
         )
     }
 
-    /// Two invented lines: `let a = "b"` and `a`.
     static let lines: [[Highlighting.Token]] = [
         [
             .init(text: "let", role: .keyword), .init(text: " a ", role: .plain), .init(text: "=", role: .plain),
@@ -36,8 +35,6 @@ import Testing
         try Mockup.Editor(lines, at: place, style: style)
     }
 
-    /// The filled shapes a picture holds in groups at its top level, inside layers too: each group's move and
-    /// its fill's colour.
     static func fills(_ picture: Picture) -> [(transform: Picture.Transform, color: Picture.Color)] {
         picture.elements.flatMap { element -> [(transform: Picture.Transform, color: Picture.Color)] in
             switch element {

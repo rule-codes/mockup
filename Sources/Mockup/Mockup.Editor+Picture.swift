@@ -3,9 +3,6 @@ public import Picture
 import Titling
 
 extension Picture {
-    /// An editor at a moment: the current line's band, then each line that has a moment, its number right of
-    /// the gutter's gap and its standing glyphs token by token in their roles' inks, faded by how much of it
-    /// shows, then the caret, the whole faded by how much of the editor shows.
     public init(_ editor: Mockup.Editor, at moment: Mockup.Editor.Moment) {
         guard moment.shown > 0 else {
             self = .empty

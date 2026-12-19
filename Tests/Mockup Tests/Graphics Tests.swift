@@ -42,7 +42,7 @@ import Timeline
         )
     }
 
-    static func checklist(_ font: ISO.`14496`.`22`.FontFile) throws -> Mockup.Checklist {
+    static func checklist(_ font: ISO.`1449622`.FontFile) throws -> Mockup.Checklist {
         try Mockup.Checklist(
             [.init("Shape", tag: "Bézier"), .init("Type", tag: "OpenType"), .init("Colour")],
             layout: .init(left: 40, right: 400, first: 170, pitch: 44),

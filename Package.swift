@@ -34,7 +34,6 @@ let package = Package(
                 .product(name: "ISO 14496-22 Test Support", package: "iso-14496-22"),
                 .product(name: "Picture", package: "picture"),
                 .product(name: "Picture Test Support", package: "picture"),
-                .product(name: "Titling", package: "titling"),
             ]
         ),
     ],

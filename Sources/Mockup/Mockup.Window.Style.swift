@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Window {
-    @frozen public struct Style: Sendable {
+    @frozen public struct Style {
         public var title: Picture.Ink
 
         public var plate: Picture.Plate
@@ -31,3 +31,5 @@ extension Mockup.Window {
         }
     }
 }
+
+extension Mockup.Window.Style: Swift.Equatable {}

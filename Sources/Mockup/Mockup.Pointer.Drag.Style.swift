@@ -1,5 +1,5 @@
 extension Mockup.Pointer.Drag {
-    @frozen public struct Style: Sendable, Hashable {
+    @frozen public struct Style: Hashable {
         public var bow: Double
 
         public init(bow: Double) {

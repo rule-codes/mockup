@@ -1,5 +1,5 @@
 extension Mockup.Spinner {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var shown: Double
         public var turn: Double
         public var filled: Double

@@ -2,7 +2,7 @@ import Numeric
 public import Picture
 
 extension Mockup.Pointer {
-    @frozen public struct Drag: Sendable, Hashable {
+    @frozen public struct Drag: Hashable {
         public var from: Picture.Plane.Point<2>
         public var to: Picture.Plane.Point<2>
         public let style: Style

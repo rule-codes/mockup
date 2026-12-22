@@ -1,5 +1,5 @@
 extension Mockup.Checklist {
-    @frozen public struct Layout: Sendable, Hashable {
+    @frozen public struct Layout: Hashable {
         public var left: Double
         public var right: Double
         public var first: Double

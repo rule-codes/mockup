@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Spinner.Style {
-    @frozen public struct Arc: Sendable, Hashable {
+    @frozen public struct Arc: Hashable {
         public var color: Picture.Color
 
         public var glow: Picture.Glow?

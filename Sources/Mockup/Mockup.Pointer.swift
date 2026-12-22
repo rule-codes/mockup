@@ -2,7 +2,7 @@ public import Picture
 import Standard_Library_Extensions
 
 extension Mockup {
-    @frozen public struct Pointer: Sendable {
+    @frozen public struct Pointer {
         public var tip: Picture.Plane.Point<2>
         public let shape: Picture.Plane.Path
         public let style: Style
@@ -32,3 +32,6 @@ extension Mockup.Pointer {
         style.scale * (1 - style.press * moment.pressed.clamped(to: 0...1))
     }
 }
+
+extension Mockup.Pointer: Swift.Equatable {}
+extension Mockup.Pointer: Swift.Hashable {}

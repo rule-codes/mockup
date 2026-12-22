@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Editor.Style {
-    @frozen public struct Caret: Sendable, Hashable {
+    @frozen public struct Caret: Hashable {
         public var color: Picture.Color
 
         public var width: Double

@@ -1,5 +1,5 @@
 extension Mockup.Window {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var shown: Double
 
         public init(shown: Double) {

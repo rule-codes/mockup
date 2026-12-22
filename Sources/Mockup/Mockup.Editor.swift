@@ -51,3 +51,5 @@ extension Mockup.Editor {
         return Picture.Plane.Point<2>([x, y])
     }
 }
+
+extension Mockup.Editor: Swift.Equatable {}

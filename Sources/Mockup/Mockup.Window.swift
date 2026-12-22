@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup {
-    @frozen public struct Window: Sendable {
+    @frozen public struct Window {
         public var frame: Picture.Plane.Rectangle
         public let title: Swift.String
         public let style: Style
@@ -22,3 +22,5 @@ extension Mockup.Window {
         return Picture.Plane.Rectangle(llx: frame.llx, lly: .quantized(Swift.min(top, frame.ury.underlying)), urx: frame.urx, ury: frame.ury)
     }
 }
+
+extension Mockup.Window: Swift.Equatable {}

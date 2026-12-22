@@ -1,5 +1,5 @@
 extension Mockup.Editor.Moment {
-    @frozen public struct Line: Sendable, Hashable {
+    @frozen public struct Line: Hashable {
         public var shown: Double
 
         public var typed: Double

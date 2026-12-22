@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Checklist {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var rows: [Row.Moment]
 
         public init(rows: [Row.Moment]) {

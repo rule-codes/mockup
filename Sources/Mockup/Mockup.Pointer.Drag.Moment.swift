@@ -1,5 +1,5 @@
 extension Mockup.Pointer.Drag {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var along: Double
 
         public init(along: Double) {

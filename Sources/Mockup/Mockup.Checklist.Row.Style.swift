@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Checklist.Row {
-    @frozen public struct Style: Sendable {
+    @frozen public struct Style {
         public var box: Mockup.Checkbox.Style
         public var rise: Double
         public var name: Picture.Ink
@@ -29,3 +29,5 @@ extension Mockup.Checklist.Row {
         }
     }
 }
+
+extension Mockup.Checklist.Row.Style: Swift.Equatable {}

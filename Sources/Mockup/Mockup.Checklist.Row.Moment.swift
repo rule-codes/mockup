@@ -1,5 +1,5 @@
 extension Mockup.Checklist.Row {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var box: Mockup.Checkbox.Moment
         public var named: Double
         public var tagged: Double

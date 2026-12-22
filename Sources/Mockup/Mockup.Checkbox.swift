@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup {
-    @frozen public struct Checkbox: Sendable, Hashable {
+    @frozen public struct Checkbox: Hashable {
         public var place: Picture.Plane.Point<2>
         public var style: Style
 

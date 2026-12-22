@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup {
-    @frozen public struct Checklist: Sendable {
+    @frozen public struct Checklist {
         public let items: [Item]
         public let layout: Layout
         public let style: Row.Style
@@ -19,3 +19,5 @@ extension Mockup {
         }
     }
 }
+
+extension Mockup.Checklist: Swift.Equatable {}

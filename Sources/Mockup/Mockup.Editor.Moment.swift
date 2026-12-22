@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Editor {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var lines: [Line]
 
         public var current: Cardinal?

@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Checklist {
-    @frozen public struct Row: Sendable {
+    @frozen public struct Row {
         public let item: Item
         public var left: Double
         public var right: Double
@@ -29,3 +29,5 @@ extension Mockup.Checklist.Row {
         Mockup.Checkbox(at: Picture.Plane.Point<2>([left + style.box.half, baseline - style.rise]), style: style.box)
     }
 }
+
+extension Mockup.Checklist.Row: Swift.Equatable {}

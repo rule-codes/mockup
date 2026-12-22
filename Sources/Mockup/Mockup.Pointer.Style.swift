@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Pointer {
-    @frozen public struct Style: Sendable, Hashable {
+    @frozen public struct Style: Hashable {
         public var fill: Picture.Color
 
         public var outline: Picture.Color

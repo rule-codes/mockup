@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Checkbox {
-    @frozen public struct Style: Sendable, Hashable {
+    @frozen public struct Style: Hashable {
         public var half: Double
         public var radius: Double
         public var pen: Double

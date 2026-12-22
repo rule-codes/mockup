@@ -1,5 +1,5 @@
 extension Mockup.Checklist {
-    @frozen public struct Item: Sendable, Hashable {
+    @frozen public struct Item: Hashable {
         public var name: Swift.String
         public var tag: Swift.String
 

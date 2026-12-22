@@ -1,5 +1,5 @@
 extension Mockup.Checkbox {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var box: Double
         public var filled: Double
         public var stroke: Double

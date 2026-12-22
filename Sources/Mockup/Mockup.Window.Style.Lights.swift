@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Window.Style {
-    @frozen public struct Lights: Sendable, Hashable {
+    @frozen public struct Lights: Hashable {
         public var count: Cardinal
         public var radius: Double
         public var inset: Double

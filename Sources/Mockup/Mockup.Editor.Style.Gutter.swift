@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Editor.Style {
-    @frozen public struct Gutter: Sendable {
+    @frozen public struct Gutter {
         public var ink: Picture.Ink
 
         public var current: Picture.Color
@@ -15,3 +15,5 @@ extension Mockup.Editor.Style {
         }
     }
 }
+
+extension Mockup.Editor.Style.Gutter: Swift.Equatable {}

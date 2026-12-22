@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup {
-    @frozen public struct Spinner: Sendable, Hashable {
+    @frozen public struct Spinner: Hashable {
         public var place: Picture.Plane.Point<2>
 
         public var radius: Double

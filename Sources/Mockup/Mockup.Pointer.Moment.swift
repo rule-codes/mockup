@@ -1,5 +1,5 @@
 extension Mockup.Pointer {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var pressed: Double
 
         public var shown: Double

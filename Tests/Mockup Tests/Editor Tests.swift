@@ -81,6 +81,17 @@ import Testing
         }
     }
 
+    @Test func `a blank line has its number and no code, and the caret stands at its start`() throws {
+        let editor = try Self.editor([Self.lines[1], []])
+        #expect(editor.lengths == [1, 0])
+        let picture = Picture(editor, at: .init([.resting, .resting], current: 1, caret: 1))
+        let fills = Self.fills(picture)
+        #expect(fills.filter { $0.transform.translation[0] < 100 }.count == 2)
+        #expect(fills.filter { $0.transform.translation[0] >= 100 }.map { $0.transform.translation[1] } == [50])
+        let bar = Picture.Plane.Rectangle(llx: 99, lly: 62, urx: 101, ury: 86)
+        #expect(picture.elements.last == .fill(Picture.Corners.capsule.path(bar), .solid(editor.style.caret.color)))
+    }
+
     @Test func `hidden draws nothing, resting the lines whole with no band or caret`() throws {
         let editor = try Self.editor()
         #expect(Picture(editor, at: .hidden) == .empty)

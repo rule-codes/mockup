@@ -1,7 +1,7 @@
 public import Picture
 
 extension Mockup.Editor.Style {
-    @frozen public struct Band: Sendable, Hashable {
+    @frozen public struct Band: Hashable {
         public var plate: Picture.Plate
 
         public var left: Double

@@ -2,7 +2,7 @@ public import Highlighting
 public import Picture
 
 extension Mockup.Editor {
-    @frozen public struct Style: Sendable {
+    @frozen public struct Style {
         public var ink: Picture.Ink
 
         public var palette: [Highlighting.Role: Picture.Color]
@@ -45,3 +45,5 @@ extension Mockup.Editor.Style {
         return ink
     }
 }
+
+extension Mockup.Editor.Style: Swift.Equatable {}

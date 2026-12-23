@@ -37,6 +37,14 @@ extension Mockup {
 }
 
 extension Mockup.Editor {
+    public var lengths: [Cardinal] {
+        lines.map { line in
+            var length: Cardinal = 0
+            for token in line { length += Typesetting.Text.length(of: token.text) }
+            return length
+        }
+    }
+
     public func cell(line: Cardinal, column: Cardinal) -> Picture.Plane.Point<2> {
         let x = place[0] + Double(Int(clamping: column)) * advance
         let y = place[1] + Double(Int(clamping: line)) * style.leading

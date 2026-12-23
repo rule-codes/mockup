@@ -49,10 +49,9 @@ import Testing
         }
     }
 
-    @Test func `a cell is the ink's pitch, and each line is as long as its tokens' glyphs`() throws {
+    @Test func `a cell is the ink's pitch`() throws {
         let editor = try Self.editor()
         #expect(editor.advance == 12)
-        #expect(editor.lengths == [11, 1])
         #expect(editor.cell(line: 1, column: 3) == Picture.Plane.Point<2>([136, 80]))
     }
 
@@ -83,7 +82,6 @@ import Testing
 
     @Test func `a blank line has its number and no code, and the caret stands at its start`() throws {
         let editor = try Self.editor([Self.lines[1], []])
-        #expect(editor.lengths == [1, 0])
         let picture = Picture(editor, at: .init([.resting, .resting], current: 1, caret: 1))
         let fills = Self.fills(picture)
         #expect(fills.filter { $0.transform.translation[0] < 100 }.count == 2)

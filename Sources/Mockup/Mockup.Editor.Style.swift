@@ -7,7 +7,7 @@ extension Mockup.Editor {
 
         public var palette: [Highlighting.Role: Picture.Color]
 
-        public var faces: [Highlighting.Role: ISO.`14496-22`.FontFile]
+        public var faces: [Highlighting.Role: ISO.`14496`.`22`.FontFile]
 
         public var leading: Double
 
@@ -20,7 +20,7 @@ extension Mockup.Editor {
         public init(
             ink: Picture.Ink,
             palette: [Highlighting.Role: Picture.Color],
-            faces: [Highlighting.Role: ISO.`14496-22`.FontFile],
+            faces: [Highlighting.Role: ISO.`14496`.`22`.FontFile],
             leading: Double,
             gutter: Gutter,
             band: Band,

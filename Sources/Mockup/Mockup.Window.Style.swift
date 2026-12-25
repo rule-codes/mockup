@@ -1,6 +1,8 @@
 public import Picture
+import Product_Macro
 
 extension Mockup.Window {
+    @Memberwise
     @frozen public struct Style {
         public var title: Picture.Ink
 
@@ -13,22 +15,6 @@ extension Mockup.Window {
         public var line: Double
 
         public var lights: Lights
-
-        public init(
-            title: Picture.Ink,
-            plate: Picture.Plate,
-            bar: Double,
-            rule: Picture.Color,
-            line: Double,
-            lights: Lights
-        ) {
-            self.title = title
-            self.plate = plate
-            self.bar = bar
-            self.rule = rule
-            self.line = line
-            self.lights = lights
-        }
     }
 }
 

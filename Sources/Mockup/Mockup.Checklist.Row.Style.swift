@@ -1,6 +1,8 @@
 public import Picture
+import Product_Macro
 
 extension Mockup.Checklist.Row {
+    @Memberwise
     @frozen public struct Style {
         public var box: Mockup.Checkbox.Style
         public var rise: Double
@@ -9,24 +11,6 @@ extension Mockup.Checklist.Row {
         public var slide: Double
         public var tag: Picture.Ink
         public var drop: Double
-
-        public init(
-            box: Mockup.Checkbox.Style,
-            rise: Double,
-            name: Picture.Ink,
-            gap: Double,
-            slide: Double,
-            tag: Picture.Ink,
-            drop: Double
-        ) {
-            self.box = box
-            self.rise = rise
-            self.name = name
-            self.gap = gap
-            self.slide = slide
-            self.tag = tag
-            self.drop = drop
-        }
     }
 }
 

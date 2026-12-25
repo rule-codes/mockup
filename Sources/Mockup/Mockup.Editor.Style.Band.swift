@@ -1,6 +1,8 @@
 public import Picture
+import Product_Macro
 
 extension Mockup.Editor.Style {
+    @Memberwise
     @frozen public struct Band: Hashable {
         public var plate: Picture.Plate
 
@@ -11,13 +13,5 @@ extension Mockup.Editor.Style {
         public var above: Double
 
         public var below: Double
-
-        public init(plate: Picture.Plate, left: Double, right: Double, above: Double, below: Double) {
-            self.plate = plate
-            self.left = left
-            self.right = right
-            self.above = above
-            self.below = below
-        }
     }
 }

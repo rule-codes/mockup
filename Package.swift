@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "Mockup", targets: ["Mockup"])
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/highlighting", branch: "main"),
         .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
         .package(url: "https://github.com/rule-codes/picture", branch: "main", traits: ["CPU", "Coder", "Drawing", "Metal", "PNG", "FileCache"]),
@@ -19,6 +20,7 @@ let package = Package(
         .target(
             name: "Mockup",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "Highlighting", package: "highlighting"),
                 .product(name: "Numeric", package: "numeric"),
                 .product(name: "Picture", package: "picture"),

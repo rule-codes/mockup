@@ -1,7 +1,9 @@
 public import Highlighting
 public import Picture
+import Product_Macro
 
 extension Mockup.Editor {
+    @Memberwise
     @frozen public struct Style {
         public var ink: Picture.Ink
 
@@ -16,24 +18,6 @@ extension Mockup.Editor {
         public var band: Band
 
         public var caret: Caret
-
-        public init(
-            ink: Picture.Ink,
-            palette: [Highlighting.Role: Picture.Color],
-            faces: [Highlighting.Role: ISO.`14496`.`22`.FontFile],
-            leading: Double,
-            gutter: Gutter,
-            band: Band,
-            caret: Caret
-        ) {
-            self.ink = ink
-            self.palette = palette
-            self.faces = faces
-            self.leading = leading
-            self.gutter = gutter
-            self.band = band
-            self.caret = caret
-        }
     }
 }
 

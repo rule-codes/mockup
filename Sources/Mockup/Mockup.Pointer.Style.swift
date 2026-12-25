@@ -1,6 +1,8 @@
 public import Picture
+import Product_Macro
 
 extension Mockup.Pointer {
+    @Memberwise
     @frozen public struct Style: Hashable {
         public var fill: Picture.Color
 
@@ -11,13 +13,5 @@ extension Mockup.Pointer {
         public var scale: Double
 
         public var press: Double
-
-        public init(fill: Picture.Color, outline: Picture.Color, pen: Double, scale: Double, press: Double) {
-            self.fill = fill
-            self.outline = outline
-            self.pen = pen
-            self.scale = scale
-            self.press = press
-        }
     }
 }

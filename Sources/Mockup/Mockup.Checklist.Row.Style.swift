@@ -15,3 +15,5 @@ extension Mockup.Checklist.Row {
 }
 
 extension Mockup.Checklist.Row.Style: Swift.Equatable {}
+
+extension Mockup.Checklist.Row.Style: Swift.Hashable {}

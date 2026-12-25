@@ -31,3 +31,5 @@ extension Mockup.Editor.Style {
 }
 
 extension Mockup.Editor.Style: Swift.Equatable {}
+
+extension Mockup.Editor.Style: Swift.Hashable {}

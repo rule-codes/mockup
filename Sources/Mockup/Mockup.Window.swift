@@ -24,3 +24,5 @@ extension Mockup.Window {
 }
 
 extension Mockup.Window: Swift.Equatable {}
+
+extension Mockup.Window: Swift.Hashable {}

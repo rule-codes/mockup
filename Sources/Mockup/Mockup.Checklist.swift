@@ -21,3 +21,5 @@ extension Mockup {
 }
 
 extension Mockup.Checklist: Swift.Equatable {}
+
+extension Mockup.Checklist: Swift.Hashable {}

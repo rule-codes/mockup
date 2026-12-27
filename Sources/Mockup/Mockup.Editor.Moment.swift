@@ -26,6 +26,6 @@ extension Mockup.Editor.Moment {
     public static let hidden = Self([], shown: 0)
 
     public static func resting(_ lines: Cardinal) -> Self {
-        Self(Swift.Array(repeating: .resting, count: Int(clamping: lines)))
+        Self(Mockup.each(lines) { _ in .resting })
     }
 }

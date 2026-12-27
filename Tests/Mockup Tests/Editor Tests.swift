@@ -124,4 +124,33 @@ import Testing
         let ends = editor.numbers.map { 88 - $0.point(at: .trailing)[0] }
         #expect(numbers.map { $0.transform.translation[0] } == ends)
     }
+
+    @Test func `a line hidden draws nothing, and the lines after it keep their places`() throws {
+        let editor = try Self.editor()
+        let hidden = Self.fills(Picture(editor, at: .init([.hidden, .resting])))
+        let whole = Self.fills(Picture(editor, at: .resting(2)))
+        #expect(hidden.count == 2)
+        #expect(hidden.map(\.transform) == whole.suffix(2).map(\.transform))
+    }
+
+    @Test func `a current line past the last has no band and no caret`() throws {
+        let editor = try Self.editor()
+        for current: Cardinal in [2, .max] {
+            #expect(Picture(editor, at: .init([.resting, .resting], current: current, caret: 1)) == Picture(editor, at: .resting(2)))
+        }
+    }
+
+    @Test func `the caret of a current line the moment does not reach stands at that line's start`() throws {
+        let editor = try Self.editor()
+        let picture = Picture(editor, at: .init([.resting], current: 1, caret: 1))
+        let bar = Picture.Plane.Rectangle(llx: 99, lly: 62, urx: 101, ury: 86)
+        #expect(picture.elements.last == .fill(Picture.Corners.capsule.path(bar), .solid(editor.style.caret.color)))
+    }
+
+    @Test func `a break inside a token has no cell, so the token after it starts where the glyphs end`() throws {
+        let editor = try Self.editor([[.init(text: "a\nb", role: .plain), .init(text: "é", role: .plain), .init(text: "c", role: .plain)]])
+        #expect(editor.lengths == [4])
+        let code = Self.fills(Picture(editor, at: .resting(1))).filter { $0.transform.translation[0] >= 100 }
+        #expect(code.map { $0.transform.translation[0] } == [100, 124, 136])
+    }
 }

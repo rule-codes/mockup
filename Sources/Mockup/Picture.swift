@@ -80,21 +80,22 @@ extension Picture {
             )
             content.append(contentsOf: band.plate.elements(rectangle))
         }
-        var standing: [Int] = []
-        for (index, (rows, state)) in zip(editor.settings, moment.lines).enumerated() {
-            let length = rows.last.map { $0.start + $0.paths.count } ?? 0
-            let count = Titling.standing(state.typed, of: Cardinal(UInt(length)))
-            standing.append(Int(bitPattern: count))
+        var typed: Cardinal = 0
+        for (index, ((tokens, setting), (number, state))) in zip(zip(editor.lines, editor.settings), zip(editor.numbers, moment.lines)).enumerated() {
+            let count = Titling.standing(state.typed, of: setting.length)
+            if index == current { typed = count }
             guard state.shown > 0 else { continue }
             let baseline = editor.place[1] + Double(index) * style.leading
             var line: [Picture.Element] = []
-            let number = index == current ? style.gutter.current : style.gutter.ink.color
+            let ink = index == current ? style.gutter.current : style.gutter.ink.color
             let right = Picture.Plane.Point<2>([editor.place[0] - style.gutter.gap, baseline])
-            line.append(editor.numbers[index].placed(.init(.solid(number)), at: right, anchor: .trailing))
-            for (token, row) in zip(editor.lines[index], rows) where row.standing(count) > 0 {
+            line.append(number.placed(.init(.solid(ink)), at: right, anchor: .trailing))
+            for (token, row) in zip(tokens, setting.rows) {
+                let standing = row.standing(count)
+                guard standing > 0 else { continue }
                 let color = style.ink(token.role).color
                 let x = editor.place[0] + Double(row.start) * editor.advance
-                let fill: Picture.Element = .fill(row.path(standing: row.standing(count)), .solid(color))
+                let fill: Picture.Element = .fill(row.path(standing: standing), .solid(color))
                 line.append(.group(Picture.Group([fill], transform: .translation(x: x, y: baseline))))
             }
             line = state.shown < 1 ? [.layer(Picture.Layer(Picture(line), opacity: Float(state.shown)))] : line
@@ -102,7 +103,7 @@ extension Picture {
         }
         if let current, moment.caret > 0 {
             let caret = style.caret
-            let column = moment.column.map { Int(clamping: $0) } ?? (current < standing.count ? standing[current] : 0)
+            let column = Int(clamping: moment.column ?? typed)
             let left = editor.place[0] + Double(column) * editor.advance
             let baseline = editor.place[1] + Double(current) * style.leading
             let body = Picture.Plane.Rectangle(
@@ -171,7 +172,7 @@ extension Picture {
         let bar = top + style.bar
         let rule = Picture.Plane.Path(Picture.Plane.Rectangle(llx: .quantized(left), lly: .quantized(bar), urx: .quantized(right), ury: .quantized(bar + style.line)))
         let middle = top + style.bar / 2
-        let lights = (0..<Int(clamping: style.lights.count)).map { place in
+        let lights = Mockup.each(style.lights.count) { place in
             let center = Picture.Plane.Point<2>([left + style.lights.inset + Double(place) * style.lights.step, middle])
             return Picture.Element.fill(Mockup.circle(at: center, radius: style.lights.radius), .solid(style.lights.color))
         }

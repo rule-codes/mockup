@@ -14,6 +14,6 @@ extension Mockup.Checklist.Moment {
     public static let hidden = Self(rows: [])
 
     public static func resting(_ rows: Cardinal) -> Self {
-        Self(rows: Swift.Array(repeating: .resting, count: Int(clamping: rows)))
+        Self(rows: Mockup.each(rows) { _ in .resting })
     }
 }

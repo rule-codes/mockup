@@ -10,7 +10,7 @@ extension Mockup {
         public var place: Picture.Plane.Point<2>
         public let style: Style
         public let advance: Double
-        let settings: [[Titling.Transcript.Row]]
+        let settings: [Setting]
         let numbers: [Typesetting.Text]
 
         public init(_ lines: [[Highlighting.Token]], at place: Picture.Plane.Point<2>, style: Style) throws(Typesetting.Error) {
@@ -18,16 +18,16 @@ extension Mockup {
             self.place = place
             self.style = style
             self.advance = try style.ink.cell
-            var settings: [[Titling.Transcript.Row]] = []
+            var settings: [Setting] = []
             var numbers: [Typesetting.Text] = []
             for (index, line) in lines.enumerated() {
                 var rows: [Titling.Transcript.Row] = []
-                var start = 0
+                var start: Cardinal = 0
                 for token in line {
-                    rows.append(Titling.Transcript.Row(start: Cardinal(UInt(start)), text: try style.ink(token.role).text(token.text)))
-                    start += Int(bitPattern: Typesetting.Text.length(of: token.text))
+                    rows.append(Titling.Transcript.Row(start: start, text: try style.ink(token.role).text(token.text)))
+                    start += Typesetting.Text.length(of: token.text)
                 }
-                settings.append(rows)
+                settings.append(Setting(rows: rows, length: start))
                 numbers.append(try style.gutter.ink.text(Swift.String(index + 1)))
             }
             self.settings = settings
@@ -38,11 +38,7 @@ extension Mockup {
 
 extension Mockup.Editor {
     public var lengths: [Cardinal] {
-        lines.map { line in
-            var length: Cardinal = 0
-            for token in line { length += Typesetting.Text.length(of: token.text) }
-            return length
-        }
+        settings.map(\.length)
     }
 
     public func cell(line: Cardinal, column: Cardinal) -> Picture.Plane.Point<2> {

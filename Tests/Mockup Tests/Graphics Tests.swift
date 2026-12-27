@@ -117,4 +117,32 @@ import Testing
         let pane = try #require(Self.pane(in: Picture(window, at: .resting)))
         #expect(pane.region == .superellipse(.init(frame, radius: 14, exponent: 5)))
     }
+
+    @Test func `a row whose box is hidden draws nothing, its name and tag included`() throws {
+        let row = try Self.checklist(Fonts.sans).rows[0]
+        #expect(Picture(row, at: .init(box: .hidden, named: 1, tagged: 1)) == .empty)
+    }
+
+    @Test func `a window has as many lights as its style counts, and a light without a radius draws no shape`() throws {
+        func lights(_ count: Cardinal, radius: Double) throws -> [Picture.Shape] {
+            let color = Picture.Color(hex: 0xFF0000)
+            let window = try Mockup.Window(
+                "zsh",
+                in: Picture.Plane.Rectangle(llx: 10, lly: 10, urx: 410, ury: 310),
+                style: .init(
+                    title: Picture.Ink(Fonts.sans, 14),
+                    plate: .init(surface: .fill(.clear), corners: .circular(12)),
+                    bar: 30,
+                    rule: .white,
+                    line: 2,
+                    lights: .init(count: count, radius: radius, inset: 20, step: 16, color: color)
+                )
+            )
+            return `Law Tests`.shapes(Picture(window, at: .resting)).filter { $0.fill == .init(.solid(color)) }
+        }
+        #expect(try lights(0, radius: 5).isEmpty)
+        let three = try lights(3, radius: 5)
+        #expect(try three.map { try #require($0.path.boundingBox).llx.underlying } == [25, 41, 57])
+        #expect(try lights(1, radius: -1).allSatisfy(\.path.subpaths.isEmpty))
+    }
 }

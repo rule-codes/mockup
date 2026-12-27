@@ -1,6 +1,6 @@
 import Picture
 
-@frozen public enum Mockup {}
+public enum Mockup {}
 
 extension Mockup {
     static func circle(at center: Picture.Plane.Point<2>, radius: Double) -> Picture.Plane.Path {

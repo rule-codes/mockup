@@ -25,7 +25,7 @@ extension Mockup {
                 var start: Cardinal = 0
                 for token in line {
                     rows.append(Titling.Transcript.Row(start: start, text: try style.ink(token.role).text(token.text)))
-                    start += Typesetting.Text.length(of: token.text)
+                    start = start.add.saturating(Typesetting.Text.length(of: token.text))
                 }
                 settings.append(Setting(rows: rows, length: start))
                 numbers.append(try style.gutter.ink.text(Swift.String(index + 1)))

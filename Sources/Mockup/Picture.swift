@@ -52,7 +52,7 @@ extension Picture {
         }
         let typed = Int(bitPattern: Titling.standing(moment.tagged, of: Cardinal(UInt(row.typed.count))))
         if typed > 0 {
-            let path = Picture.Plane.Path(subpaths: row.typed.prefix(typed).flatMap(\.subpaths))
+            let path = Picture.Plane.Path(subpaths: row.typed.prefix(typed).flatMap({ $0.subpaths }))
             let move = Picture.Transform.translation(x: row.right - row.tag.width, y: row.baseline + style.drop)
             elements.append(.group(Picture.Group([.fill(path, .solid(style.tag.color))], transform: move)))
         }

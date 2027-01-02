@@ -38,7 +38,7 @@ extension Mockup {
 
 extension Mockup.Editor {
     public var lengths: [Cardinal] {
-        settings.map(\.length)
+        settings.map({ $0.length })
     }
 
     public func cell(line: Cardinal, column: Cardinal) -> Picture.Plane.Point<2> {

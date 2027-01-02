@@ -3,8 +3,6 @@ public import Picture
 import Titling
 
 extension Mockup {
-    // swift-linter:disable:next unfrozen public type
-    // REASON: stored properties `settings` and `numbers` have types from the internally imported Titling and Typesetting.
     public struct Editor: Sendable {
         public let lines: [[Highlighting.Token]]
         public var place: Picture.Plane.Point<2>

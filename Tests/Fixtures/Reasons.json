@@ -1,16 +1,1 @@
-[
-  {
-    "place": "Sources/Mockup/Mockup.Editor.swift init call",
-    "digest": "d0138249c2bd95dc-71cd25b6079eab9e",
-    "claim": "safe",
-    "reason": "start begins at 0 for each line, and `for token in line` adds the count of one token's text to it, for tokens that all stand in memory. The line before the addition has typeset that same text and appended it to rows, so every glyph counted has been visited one at a time and is held there; no memory holds more glyphs than the largest Cardinal, UInt.max.",
-    "writer": 9941
-  },
-  {
-    "place": "Sources/Mockup/Mockup.swift each range",
-    "digest": "14d9e1f44b2a0c18-7f6f3fcc314ebfdc",
-    "claim": "safe",
-    "reason": "The upper bound is Int(clamping:) of a Cardinal, which is unsigned, so it is from 0 to Int.max and never below the lower bound 0.",
-    "writer": 9941
-  }
-]
+[]
